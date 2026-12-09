@@ -6,8 +6,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     && rm -rf /var/lib/apt/lists/*
 
+ARG JEKYLL_UID=1000
+ARG JEKYLL_GID=1000
+RUN groupadd --gid "${JEKYLL_GID}" jekyll \
+    && useradd --create-home --uid "${JEKYLL_UID}" --gid jekyll jekyll \
+    && install -d -o jekyll -g jekyll /site \
+    && chown -R jekyll:jekyll "$GEM_HOME"
+
+USER jekyll
 WORKDIR /site
-COPY Gemfile Gemfile.lock ./
+COPY --chown=jekyll:jekyll Gemfile Gemfile.lock ./
 RUN bundle install --jobs 4
 COPY docker-entrypoint.sh /usr/local/bin/
 
