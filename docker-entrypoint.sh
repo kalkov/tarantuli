@@ -14,6 +14,6 @@ if [ ! -f Gemfile ]; then
   exit 1
 fi
 
-bundle install --retry 5 --jobs 20
+bundle check || bundle install --retry 5 --jobs 20
 
 exec "$@"

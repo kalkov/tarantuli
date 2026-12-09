@@ -5,6 +5,9 @@ services:
     build:
       context: .
       target: jekyll-serve
+      args:
+        JEKYLL_UID: ${JEKYLL_UID:-1000}
+        JEKYLL_GID: ${JEKYLL_GID:-1000}
     volumes:
       - .:/site
     ports:
